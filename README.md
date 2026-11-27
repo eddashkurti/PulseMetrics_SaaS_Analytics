@@ -46,24 +46,6 @@ The main business takeaway is to pair revenue concentration with product engagem
 - `reports/` — portfolio evidence and dashboard handoff.
 - `powerbi/` — Power BI model guidance; the committed `pulsemetrics.pbix` is the report deliverable.
 
-## Quick start
-
-Install [DuckDB](https://duckdb.org/docs/installation/) and run from the repository root:
-
-```text
-duckdb pulsemetrics.duckdb -c ".read sql/00_load_data.sql"
-duckdb pulsemetrics.duckdb -c ".read sql/01_data_quality.sql"
-duckdb pulsemetrics.duckdb -c ".read sql/02_metrics.sql"
-duckdb pulsemetrics.duckdb -c ".read sql/03_analytics_model.sql"
-duckdb pulsemetrics.duckdb -c ".read sql/04_retention_analysis.sql"
-```
-
-Or rebuild and validate the complete model with Python:
-
-```text
-py -3.13 scripts/build_model.py
-py -3.13 scripts/run_quality_checks.py
-```
 
 The SQL uses repository-relative paths and works after cloning on Windows, macOS, or Linux. The generated `pulsemetrics.duckdb` database and WAL files are ignored by Git.
 
@@ -71,12 +53,6 @@ The SQL uses repository-relative paths and works after cloning on Windows, macOS
 
 `sql/02_metrics.sql` creates `monthly_revenue`, `organization_revenue`, `monthly_active_organizations`, and `churn_summary` views, followed by a compact KPI query for dashboard cards or CSV export.
 
-Launch the interactive dashboard with:
-
-```text
-py -3.13 -m pip install -r requirements.txt
-py -3.13 -m streamlit run dashboard/app.py
-```
 
 The dashboard includes executive KPIs, revenue mix, churn reasons, product adoption, cohort retention, account portfolio analysis, and an explainable customer-health queue. The `sql/03_analytics_model.sql` and `sql/04_retention_analysis.sql` views provide the clean source layer for the committed `pulsemetrics.pbix` Power BI report.
 
