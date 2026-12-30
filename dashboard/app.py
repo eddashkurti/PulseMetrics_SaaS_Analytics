@@ -69,7 +69,8 @@ params = [start, end, *selected_industries, *selected_tiers]
 
 def query(sql, values=params):
     with DB_LOCK:
-        return con.execute(sql, values).df()
+        with con.cursor() as cur:
+            return cur.execute(sql, values).df()
 
 scope = f"""
 WITH scoped_orgs AS (
